@@ -1,4 +1,5 @@
-/* Geist Sans (UI) + Geist Mono (extracted lists). Self-hosted. */
+/* Scoutier Sans for text, Geist for headings. Both self-hosted. Lists stay Geist Mono. */
+@import './scoutier-sans.generated.css';
 @import '@fontsource/geist-sans/latin-400.css';
 @import '@fontsource/geist-sans/latin-500.css';
 @import '@fontsource/geist-sans/latin-600.css';
@@ -8,7 +9,8 @@
 
 @layer base {
   :root {
-    --font-sans: 'Geist Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Scoutier Sans', 'Scoutier Sans Fallback', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Geist Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --tracking-tiny: 0.03em;
     --tracking-body: -0.003em;
@@ -37,7 +39,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-title);
     line-height: 1.28;

@@ -5,7 +5,7 @@ export function SiteFaq() {
     <details id="faq" className="group rounded-2xl border border-border/60 bg-card/80">
       <summary className="cursor-pointer list-none px-3 py-2.5 sm:px-4 marker:content-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-center justify-between gap-3">
-          <span id="faq-heading" className="text-sm font-semibold tracking-tight text-foreground">
+          <span id="faq-heading" className="font-heading text-sm font-semibold tracking-tight text-foreground">
             Common questions
           </span>
           <i className="ri-arrow-down-s-line text-muted-foreground transition group-open:rotate-180" aria-hidden />
