@@ -53,27 +53,27 @@ const PLACEHOLDERS: Record<WorkspaceMode, string> = {
 const DROP_COPY: Record<WorkspaceMode, { title: string; types: string; subtitle: string }> = {
   emails: {
     title: "Upload a file",
-    types: ".txt, .csv, .pdf, .docx",
+    types: "TXT, CSV, PDF, or Word",
     subtitle: "Addresses are found in the file.",
   },
   urls: {
     title: "Upload a file",
-    types: ".txt, .csv, .pdf, .docx",
+    types: "TXT, CSV, PDF, or Word",
     subtitle: "Only the URL itself is kept.",
   },
   clean: {
     title: "Upload a file",
-    types: ".txt or .csv",
+    types: "TXT or CSV",
     subtitle: "One email per line works best.",
   },
   segment: {
     title: "Upload a file",
-    types: ".txt or .csv",
+    types: "TXT or CSV",
     subtitle: "This splits lines. It does not extract emails from paragraphs.",
   },
   stores: {
     title: "Upload a file",
-    types: ".txt or .csv",
+    types: "TXT or CSV",
     subtitle: "One shop per line.",
   },
 };

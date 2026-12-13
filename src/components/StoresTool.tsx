@@ -482,7 +482,7 @@ export function StoresTool({ runRef }: { runRef: MutableRefObject<() => void> })
           }}
         >
           <i className="ri-file-list-3-line mb-2 text-3xl text-muted-foreground" aria-hidden />
-          <p className="mb-3 text-sm text-muted-foreground">.txt, .csv, .tsv, .pdf, .docx</p>
+          <p className="mb-3 text-sm text-muted-foreground">TXT, CSV, TSV, PDF, or Word</p>
           <label className="gmail-btn-secondary inline-flex min-h-10 cursor-pointer items-center gap-2 px-4 py-2">
             <i className="ri-folder-open-line" aria-hidden />
             Browse
