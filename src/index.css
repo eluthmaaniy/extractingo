@@ -31,61 +31,63 @@
     --gray-800: 220 10% 20%;
     --gray-900: 220 12% 13%;
 
-    --background: 220 14% 98%;
-    --foreground: 220 12% 13%;
+    /* Wrap paper. Light page is #F4F6EF, ink is #1A1A1A, action is #F25A00. */
+    --background: 72 27% 95%;
+    --foreground: 0 0% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 220 12% 13%;
+    --card-foreground: 0 0% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 12% 13%;
-    --primary: 214 89% 51%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 22 100% 47%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 13% 95%;
-    --secondary-foreground: 220 12% 20%;
-    --muted: 220 13% 95%;
-    --muted-foreground: 220 7% 46%;
-    --accent: 220 13% 95%;
-    --accent-foreground: 220 12% 13%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 72 20% 92%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 72 20% 92%;
+    --accent-foreground: 0 0% 10%;
     --destructive: 4 82% 56%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 214 89% 51%;
+    --border: 0 0% 10%;
+    --input: 0 0% 10%;
+    --ring: 22 100% 47%;
     --radius: 0.75rem;
 
-    --success: 141 70% 31%;
+    --success: 94 76% 40%;
     --success-foreground: 0 0% 100%;
-    --success-soft: 140 55% 94%;
-    --live: 28 92% 54%;
+    --success-soft: 94 55% 93%;
+    --live: 22 100% 47%;
     --warning: 24 92% 50%;
     --info: 200 90% 36%;
     color-scheme: light;
   }
 
   .dark {
-    --background: 220 10% 10%;
-    --foreground: 220 10% 95%;
-    --card: 220 10% 14%;
-    --card-foreground: 220 10% 95%;
-    --popover: 220 8% 15%;
-    --popover-foreground: 220 10% 93%;
-    --primary: 214 89% 58%;
-    --primary-foreground: 220 8% 10%;
-    --secondary: 220 8% 19%;
-    --secondary-foreground: 220 10% 93%;
-    --muted: 220 8% 19%;
-    --muted-foreground: 220 7% 60%;
-    --accent: 220 8% 19%;
-    --accent-foreground: 220 10% 93%;
+    /* Wrap ink. The page sits a step under the card. Action is #FF7729. */
+    --background: 0 0% 7%;
+    --foreground: 60 9% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 60 9% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 60 9% 95%;
+    --primary: 22 100% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 60 9% 95%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 60 9% 95%;
     --destructive: 4 62% 40%;
-    --destructive-foreground: 220 10% 93%;
-    --border: 220 8% 22%;
-    --input: 220 8% 22%;
-    --ring: 214 89% 58%;
+    --destructive-foreground: 60 9% 95%;
+    --border: 0 0% 32%;
+    --input: 0 0% 32%;
+    --ring: 22 100% 58%;
 
-    --success: var(--green-500);
-    --success-foreground: 220 8% 10%;
-    --success-soft: 140 30% 18%;
-    --live: 28 88% 58%;
+    --success: 94 62% 58%;
+    --success-foreground: 0 0% 10%;
+    --success-soft: 94 25% 14%;
+    --live: 22 100% 58%;
     --warning: 24 90% 58%;
     --info: 198 93% 60%;
     color-scheme: dark;
@@ -131,8 +133,8 @@
 @layer components {
   .gmail-btn {
     @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground rounded-full font-sans font-medium text-sm;
-    @apply h-11 px-5 py-2.5 min-h-[2.75rem] transition-all duration-150 border-none cursor-pointer;
-    box-shadow: 0 1px 3px hsl(var(--primary) / 0.15), 0 1px 2px hsl(var(--primary) / 0.1);
+    @apply h-11 px-5 py-2.5 min-h-[2.75rem] transition-colors duration-150 border-none cursor-pointer;
+    box-shadow: none;
   }
 
   .gmail-btn:hover {
@@ -160,16 +162,14 @@
   }
 
   .gmail-card-static {
-    @apply rounded-2xl border border-border/60 bg-card/85 text-card-foreground backdrop-blur-md sm:rounded-[1.35rem];
-    @apply dark:bg-card/50 dark:backdrop-blur-xl;
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 10px 28px rgba(15, 23, 42, 0.07);
+    @apply rounded-2xl border border-border bg-card text-card-foreground sm:rounded-[1.35rem];
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   .gmail-input {
-    @apply rounded-xl border border-border/80 px-4 py-3 min-h-[2.75rem] font-sans text-[16px] font-normal sm:text-[13px];
-    @apply transition-all duration-150 bg-white/90;
+    @apply rounded-xl border border-border px-4 py-3 min-h-[2.75rem] font-sans text-[16px] font-normal sm:text-[13px];
+    @apply transition-colors duration-150 bg-card;
   }
 
   .gmail-input:focus {
@@ -182,7 +182,7 @@
   }
 
   .field-chip {
-    @apply inline-flex min-h-10 shrink-0 items-center gap-1 rounded-lg border border-border/70 bg-background/80 px-3 text-xs font-medium leading-none text-foreground;
+    @apply inline-flex min-h-10 shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-3 text-xs font-medium leading-none text-foreground;
     @apply touch-manipulation transition-colors active:bg-muted/50 disabled:pointer-events-none disabled:opacity-50;
     @apply sm:h-8 sm:min-h-8 sm:px-2.5 sm:text-[11px];
   }

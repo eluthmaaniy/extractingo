@@ -27,7 +27,7 @@ export function applyTheme(preference: ThemePreference) {
   document.documentElement.classList.toggle("dark", resolved === "dark");
   document.documentElement.style.colorScheme = resolved;
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute("content", resolved === "dark" ? "#17191C" : "#F9FAFB");
+  meta?.setAttribute("content", resolved === "dark" ? "#121212" : "#F4F6EF");
   try {
     localStorage.setItem(THEME_KEY, preference);
   } catch {

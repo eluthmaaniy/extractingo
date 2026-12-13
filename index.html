@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F9FAFB" />
+    <meta name="theme-color" content="#F4F6EF" />
     <meta name="color-scheme" content="light dark" />
     <title>Free Email Extractor, Duplicate Remover &amp; URL Extractor | Extractingo</title>
     <meta
@@ -47,9 +47,9 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
     <style>
-      html { background-color: #F9FAFB; color-scheme: light; }
-      body { background-color: #F9FAFB; margin: 0; }
-      html.dark, html.dark body { background-color: #17191C; color-scheme: dark; }
+      html { background-color: #F4F6EF; color-scheme: light; }
+      body { background-color: #F4F6EF; margin: 0; }
+      html.dark, html.dark body { background-color: #121212; color-scheme: dark; }
     </style>
     <script>
       (function () {
@@ -59,7 +59,7 @@
           if (dark) {
             document.documentElement.classList.add('dark');
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#17191C');
+            if (meta) meta.setAttribute('content', '#121212');
           }
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
         } catch (e) { /* ignore */ }

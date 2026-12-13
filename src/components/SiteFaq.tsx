@@ -2,7 +2,7 @@ import { FAQS } from "@/lib/seo";
 
 export function SiteFaq() {
   return (
-    <details id="faq" className="group rounded-2xl border border-border/60 bg-card/80">
+    <details id="faq" className="group rounded-2xl border border-border bg-card">
       <summary className="cursor-pointer list-none px-3 py-2.5 sm:px-4 marker:content-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-center justify-between gap-3">
           <span id="faq-heading" className="font-heading text-sm font-semibold tracking-tight text-foreground">

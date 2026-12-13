@@ -50,26 +50,31 @@ const PLACEHOLDERS: Record<WorkspaceMode, string> = {
   stores: "Paste one store URL per line…",
 };
 
-const DROP_COPY: Record<WorkspaceMode, { title: string; subtitle: string }> = {
+const DROP_COPY: Record<WorkspaceMode, { title: string; types: string; subtitle: string }> = {
   emails: {
-    title: "Drop files or click to browse",
-    subtitle: ".txt, .csv, .pdf, .docx — addresses are found in the file",
+    title: "Upload a file",
+    types: ".txt, .csv, .pdf, .docx",
+    subtitle: "Addresses are found in the file.",
   },
   urls: {
-    title: "Drop a file that contains links",
-    subtitle: ".txt, .csv, .pdf, .docx — only the URL itself is kept",
+    title: "Upload a file",
+    types: ".txt, .csv, .pdf, .docx",
+    subtitle: "Only the URL itself is kept.",
   },
   clean: {
-    title: "Drop a finished list",
-    subtitle: "One email per line in .txt or .csv works best",
+    title: "Upload a file",
+    types: ".txt or .csv",
+    subtitle: "One email per line works best.",
   },
   segment: {
-    title: "Drop a cleaned list",
+    title: "Upload a file",
+    types: ".txt or .csv",
     subtitle: "This splits lines. It does not extract emails from paragraphs.",
   },
   stores: {
-    title: "Drop a list of store URLs",
-    subtitle: "One shop per line in .txt or .csv.",
+    title: "Upload a file",
+    types: ".txt or .csv",
+    subtitle: "One shop per line.",
   },
 };
 
@@ -435,42 +440,62 @@ export function Workspace() {
         />
       )}
 
-      <div
-        className={cn(
-          "rounded-xl border-2 border-dashed p-4 transition-colors",
-          dragging ? "border-primary bg-primary/5" : "border-border/80 bg-muted/10",
-        )}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragging(false);
-          requestIncoming(e.dataTransfer.files);
-        }}
-      >
-        <label className="flex cursor-pointer flex-col items-center gap-2 text-center">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-info/10 text-info ring-1 ring-info/20">
-            <i className="ri-upload-2-line text-lg" aria-hidden />
+      <div className="space-y-3">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 text-sm text-primary ring-1 ring-inset ring-primary/20">
+            <i className="ri-upload-cloud-line" aria-hidden />
           </span>
-          <span className="text-sm font-medium text-foreground">{drop.title}</span>
-          <span className="max-w-[38ch] text-xs leading-relaxed text-muted-foreground">{drop.subtitle}</span>
-          <Input
-            type="file"
-            accept={ACCEPTED_EXTENSIONS}
-            multiple
-            className="sr-only"
-            onChange={(e) => {
-              if (e.target.files) requestIncoming(e.target.files);
-              e.target.value = "";
-            }}
-          />
-        </label>
-        {fileNames.length > 0 && (
-          <p className="mt-3 text-center text-xs text-muted-foreground">{fileNames.join(", ")}</p>
-        )}
+          {drop.title}
+        </h3>
+        <div
+          className={cn(
+            "rounded-xl border-2 border-dashed p-4 text-center transition-colors",
+            dragging ? "border-primary bg-primary/5" : "border-border bg-[#F3FAE8] dark:bg-[hsl(0,0%,12%)]",
+          )}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            requestIncoming(e.dataTransfer.files);
+          }}
+        >
+          <i className="ri-file-list-3-line mb-2 text-3xl text-muted-foreground" aria-hidden />
+          <p className="mb-3 text-sm text-muted-foreground">{drop.types}</p>
+          <label className="gmail-btn-secondary inline-flex min-h-10 cursor-pointer items-center gap-2 px-4 py-2">
+            <i className="ri-folder-open-line" aria-hidden />
+            Browse
+            <Input
+              type="file"
+              accept={ACCEPTED_EXTENSIONS}
+              multiple
+              className="sr-only"
+              onChange={(e) => {
+                if (e.target.files) requestIncoming(e.target.files);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="flex min-w-0 flex-1 items-center overflow-hidden text-sm text-muted-foreground">
+            {fileNames.length > 0 ? (
+              <>
+                <i className="ri-file-check-line mr-2 shrink-0 text-success" aria-hidden />
+                <span className="truncate">{fileNames.join(", ")}</span>
+              </>
+            ) : (
+              <>
+                <i className="ri-file-line mr-2 shrink-0" aria-hidden />
+                <span>No file selected</span>
+              </>
+            )}
+          </span>
+        </div>
+        <p className="text-xs text-muted-foreground">{drop.subtitle}</p>
       </div>
 
       <div className="space-y-1.5">

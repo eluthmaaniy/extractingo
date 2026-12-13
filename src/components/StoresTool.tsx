@@ -466,35 +466,61 @@ export function StoresTool({ runRef }: { runRef: MutableRefObject<() => void> })
 
   return (
     <div className="space-y-4">
-      <div
-        className="rounded-xl border-2 border-dashed border-border/80 bg-muted/10 p-4"
-        onDragOver={(event) => event.preventDefault()}
-        onDrop={(event) => {
-          event.preventDefault();
-          loadFile(event.dataTransfer.files[0]);
-        }}
-      >
-        <label className="flex cursor-pointer flex-col items-center gap-1 text-center">
-          <span className="text-[13px] font-medium text-foreground">{fileName ? fileName : "Drop a list of store URLs"}</span>
-          <span className="text-xs font-normal text-muted-foreground">
-            {listed
-              ? shops
-                ? `${shops.toLocaleString()} shops from ${listed.toLocaleString()} lines.`
-                : `${listed.toLocaleString()} lines. No shop URLs yet.`
-              : "TXT, CSV, TSV, PDF or Word. CSV exports with a Website column work."}
+      <div className="space-y-3">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 text-sm text-primary ring-1 ring-inset ring-primary/20">
+            <i className="ri-upload-cloud-line" aria-hidden />
           </span>
-          <Input
-            ref={fileRef}
-            type="file"
-            accept=".txt,.csv,.tsv,.pdf,.docx,text/plain,text/csv,text/tab-separated-values"
-            className="sr-only"
-            disabled={!hydrated || running}
-            onChange={(event) => {
-              loadFile(event.target.files?.[0]);
-              event.target.value = "";
-            }}
-          />
-        </label>
+          Upload a file
+        </h3>
+        <div
+          className="rounded-xl border-2 border-dashed border-border bg-[#F3FAE8] p-4 text-center dark:bg-[hsl(0,0%,12%)]"
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault();
+            loadFile(event.dataTransfer.files[0]);
+          }}
+        >
+          <i className="ri-file-list-3-line mb-2 text-3xl text-muted-foreground" aria-hidden />
+          <p className="mb-3 text-sm text-muted-foreground">.txt, .csv, .tsv, .pdf, .docx</p>
+          <label className="gmail-btn-secondary inline-flex min-h-10 cursor-pointer items-center gap-2 px-4 py-2">
+            <i className="ri-folder-open-line" aria-hidden />
+            Browse
+            <Input
+              ref={fileRef}
+              type="file"
+              accept=".txt,.csv,.tsv,.pdf,.docx,text/plain,text/csv,text/tab-separated-values"
+              className="sr-only"
+              disabled={!hydrated || running}
+              onChange={(event) => {
+                loadFile(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="flex min-w-0 flex-1 items-center overflow-hidden text-sm text-muted-foreground">
+            {fileName ? (
+              <>
+                <i className="ri-file-check-line mr-2 shrink-0 text-success" aria-hidden />
+                <span className="truncate">{fileName}</span>
+              </>
+            ) : (
+              <>
+                <i className="ri-file-line mr-2 shrink-0" aria-hidden />
+                <span>No file selected</span>
+              </>
+            )}
+          </span>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {listed
+            ? shops
+              ? `${shops.toLocaleString()} shops from ${listed.toLocaleString()} lines.`
+              : `${listed.toLocaleString()} lines. No shop URLs yet.`
+            : "CSV exports with a Website column work."}
+        </p>
       </div>
 
       <Textarea

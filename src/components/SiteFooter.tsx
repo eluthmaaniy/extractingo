@@ -3,7 +3,7 @@ import { COPYRIGHT_NAME, copyrightYear, SCOUTIER_SITE_URL } from "@/lib/brand";
 export function SiteFooter() {
   const year = copyrightYear();
   return (
-    <footer className="border-t border-border/60 bg-card/60 px-4 py-6 sm:px-5 md:px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <footer className="border-t border-border bg-background px-4 py-6 sm:px-5 md:px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-3xl space-y-3 text-center">
         <p className="text-sm text-foreground">
           © {year} {COPYRIGHT_NAME}. All rights reserved.
