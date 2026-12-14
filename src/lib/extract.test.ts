@@ -3,6 +3,7 @@ import {
   DEFAULT_CHUNK_SIZE,
   chunkList,
   cleanUrl,
+  shapeUrls,
   emailDomain,
   extractEmailsChunked,
   extractUrlsChunked,
@@ -74,6 +75,23 @@ describe("extract", () => {
     expect(cleanUrl("https://localhost/app")).toBe("https://localhost/app");
     expect(cleanUrl("https://shop.example")).toBe("https://shop.example");
     expect(cleanUrl("notes.txt")).toBeNull();
+  });
+
+  it("keeps one copy of each link and one row per domain", () => {
+    const shaped = shapeUrls([
+      "https://shop.example/a",
+      "https://shop.example/a",
+      "http://www.shop.example/a/",
+      "https://shop.example/b?utm=1",
+      "https://www.shop.example/b?utm=1",
+      "https://other.example/docs",
+    ]);
+    expect(shaped.uniqueLinks).toEqual([
+      "https://shop.example/a",
+      "https://shop.example/b?utm=1",
+      "https://other.example/docs",
+    ]);
+    expect(shaped.domains).toEqual(["https://shop.example", "https://other.example"]);
   });
 
   it("chunks with a default-safe size", () => {

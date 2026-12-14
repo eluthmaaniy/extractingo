@@ -139,6 +139,50 @@ export function cleanUrl(raw: string): string | null {
   return `${parsed.protocol}//${auth}${host}${port}${path}${parsed.search}${parsed.hash}`;
 }
 
+function hostWithoutWww(hostname: string): string {
+  const lower = hostname.toLowerCase();
+  if (lower.startsWith("www.") && lower.slice(4).includes(".")) return lower.slice(4);
+  return lower;
+}
+
+function pathWithoutTrailingSlash(pathname: string): string {
+  if (!pathname || pathname === "/") return "";
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed && trimmed !== "/" ? trimmed : "";
+}
+
+/** One link ignores scheme, a leading www, and a trailing slash. One domain is the host only. */
+export function shapeUrls(urls: string[]): { uniqueLinks: string[]; domains: string[] } {
+  const seenLinks = new Set<string>();
+  const seenDomains = new Set<string>();
+  const uniqueLinks: string[] = [];
+  const domains: string[] = [];
+  for (const raw of urls) {
+    const cleaned = cleanUrl(raw);
+    if (!cleaned) continue;
+    let parsed: URL;
+    try {
+      parsed = new URL(cleaned);
+    } catch {
+      continue;
+    }
+    const host = hostWithoutWww(parsed.hostname);
+    const port = parsed.port ? `:${parsed.port}` : "";
+    const path = pathWithoutTrailingSlash(parsed.pathname);
+    const link = `https://${host}${port}${path}${parsed.search}${parsed.hash}`;
+    const domain = `https://${host}${port}`;
+    if (!seenLinks.has(link)) {
+      seenLinks.add(link);
+      uniqueLinks.push(link);
+    }
+    if (!seenDomains.has(domain)) {
+      seenDomains.add(domain);
+      domains.push(domain);
+    }
+  }
+  return { uniqueLinks, domains };
+}
+
 export async function extractEmailsChunked(
   text: string,
   unique: boolean,

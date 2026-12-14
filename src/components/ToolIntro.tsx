@@ -14,7 +14,7 @@ const COPY: Record<
     title: "URL extractor",
     tagline: "Pulls each link out of messy text or a file. Numbers and other words stay out.",
     steps: ["Paste or drop a file", "See how many links were found", "Take them all at once, or in chunks"],
-    hint: "A privacy-policy path is not added. Unique URLs keeps one copy of each link. The list stays one link per line.",
+    hint: "Unique links keeps each page once. Unique domains keeps one row per website. The list stays one link per line.",
   },
   clean: {
     title: "Duplicate remover",

@@ -25,6 +25,7 @@ describe("session helpers", () => {
     expect(session.segments).toEqual([]);
     expect(session.personal).toEqual([]);
     expect(session.urlDelivery).toBe("all");
+    expect(session.urlFocus).toBe("links");
   });
 
   it("keeps the newer of two saved copies", () => {

@@ -12,6 +12,7 @@ export type ExtractedFlags = Record<WorkspaceMode, boolean>;
 
 export type EmailBucket = "personal" | "domain";
 export type UrlDelivery = "all" | "chunks";
+export type UrlFocus = "links" | "domains";
 
 export type WorkspaceSession = {
   version: typeof SESSION_VERSION;
@@ -31,6 +32,7 @@ export type WorkspaceSession = {
   segments: string[][];
   bucket: EmailBucket;
   urlDelivery?: UrlDelivery;
+  urlFocus?: UrlFocus;
 };
 
 export const EMPTY_EXTRACTED: ExtractedFlags = {
@@ -84,6 +86,7 @@ export function normalizeSession(value: WorkspaceSession): WorkspaceSession {
       : [],
     bucket: value.bucket === "domain" ? "domain" : "personal",
     urlDelivery: value.urlDelivery === "chunks" ? "chunks" : "all",
+    urlFocus: value.urlFocus === "domains" ? "domains" : "links",
   };
 }
 

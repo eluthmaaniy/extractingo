@@ -17,6 +17,7 @@ import {
   chunkList,
   filterPersonal,
   parseChunkSize,
+  shapeUrls,
   type PersonalFilter,
 } from "@/lib/extract";
 import { ACCEPTED_EXTENSIONS, readSourceFiles } from "@/lib/files";
@@ -29,6 +30,7 @@ import {
   saveSession,
   type ExtractedFlags,
   type UrlDelivery,
+  type UrlFocus,
   type WorkspaceSession,
 } from "@/lib/session";
 import { cn } from "@/lib/utils";
@@ -99,6 +101,7 @@ export function Workspace() {
   const [personalFilter, setPersonalFilter] = useState<PersonalFilter>("all");
   const [chunkInput, setChunkInput] = useState(String(DEFAULT_CHUNK_SIZE));
   const [urlDelivery, setUrlDelivery] = useState<UrlDelivery>("all");
+  const [urlFocus, setUrlFocus] = useState<UrlFocus>("links");
   const chunkSize = parseChunkSize(chunkInput);
   const [processing, setProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -162,6 +165,7 @@ export function Workspace() {
     segments,
     bucket,
     urlDelivery,
+    urlFocus,
   });
 
   sessionRef.current = snapshot();
@@ -239,12 +243,13 @@ export function Workspace() {
     const start = performance.now();
     try {
       if (mode === "urls") {
-        const found = await extractUrlsJob(source, unique, setProgress);
+        const found = await extractUrlsJob(source, true, setProgress);
         setUrls(found.urls);
         setExtracted((prev) => ({ ...prev, urls: true }));
         const ms = Math.round(performance.now() - start);
-        if (found.urls.length === 0) toast.info("No URLs found");
-        else toast.success(`${found.urls.length.toLocaleString()} URL(s) in ${ms}ms`);
+        const shaped = shapeUrls(found.urls);
+        if (shaped.uniqueLinks.length === 0) toast.info("No URLs found");
+        else toast.success(`${shaped.uniqueLinks.length.toLocaleString()} unique link(s) in ${ms}ms`);
         return;
       }
       if (mode === "clean") {
@@ -293,6 +298,7 @@ export function Workspace() {
         setPersonalFilter(session.personalFilter);
         setChunkInput(String(session.chunkSize ?? DEFAULT_CHUNK_SIZE));
         setUrlDelivery(session.urlDelivery === "chunks" ? "chunks" : "all");
+        setUrlFocus(session.urlFocus === "domains" ? "domains" : "links");
         setExtracted({ ...emptyExtracted(), ...(session.extracted ?? {}) });
         setPersonal(session.personal);
         setDomain(session.domain);
@@ -366,6 +372,7 @@ export function Workspace() {
     segments,
     bucket,
     urlDelivery,
+    urlFocus,
   ]);
 
   useEffect(() => {
@@ -562,11 +569,19 @@ export function Workspace() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              className={cn("field-chip", unique && "field-chip-active")}
-              aria-pressed={unique}
-              onClick={() => setUnique((v) => !v)}
+              className={cn("field-chip", urlFocus === "links" && "field-chip-active")}
+              aria-pressed={urlFocus === "links"}
+              onClick={() => setUrlFocus("links")}
             >
-              Unique URLs
+              Unique links
+            </button>
+            <button
+              type="button"
+              className={cn("field-chip", urlFocus === "domains" && "field-chip-active")}
+              aria-pressed={urlFocus === "domains"}
+              onClick={() => setUrlFocus("domains")}
+            >
+              Unique domains
             </button>
             <button
               type="button"
@@ -681,21 +696,12 @@ export function Workspace() {
       )}
 
       {done && !processing && mode === "urls" && (
-        <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">
-            Found {urls.length.toLocaleString()} URL{urls.length === 1 ? "" : "s"}.
-            {urlDelivery === "all"
-              ? " Showing all of them at once."
-              : ` Split into chunks of ${chunkSize.toLocaleString()}.`}
-          </p>
-          <ResultPane
-            title="URLs"
-            lines={urls}
-            fileSlug="extracted_urls"
-            chunkSize={urlDelivery === "all" ? Math.max(urls.length, 1) : chunkSize}
-            csvColumn="url"
-          />
-        </div>
+        <UrlResults
+          urls={urls}
+          focus={urlFocus}
+          delivery={urlDelivery}
+          chunkSize={chunkSize}
+        />
       )}
 
       {done && !processing && mode === "clean" && (
@@ -759,6 +765,39 @@ export function Workspace() {
         </div>
       )}
     </section>
+  );
+}
+
+function UrlResults({
+  urls,
+  focus,
+  delivery,
+  chunkSize,
+}: {
+  urls: string[];
+  focus: UrlFocus;
+  delivery: UrlDelivery;
+  chunkSize: number;
+}) {
+  const shaped = useMemo(() => shapeUrls(urls), [urls]);
+  const lines = focus === "domains" ? shaped.domains : shaped.uniqueLinks;
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">
+        {shaped.uniqueLinks.length.toLocaleString()} unique link{shaped.uniqueLinks.length === 1 ? "" : "s"}.{" "}
+        {shaped.domains.length.toLocaleString()} unique domain{shaped.domains.length === 1 ? "" : "s"}.
+        {delivery === "all"
+          ? " Showing all of them at once."
+          : ` Split into chunks of ${chunkSize.toLocaleString()}.`}
+      </p>
+      <ResultPane
+        title={focus === "domains" ? "Unique domains" : "Unique links"}
+        lines={lines}
+        fileSlug={focus === "domains" ? "extracted_domains" : "extracted_urls"}
+        chunkSize={delivery === "all" ? Math.max(lines.length, 1) : chunkSize}
+        csvColumn="url"
+      />
+    </div>
   );
 }
 
